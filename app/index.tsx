@@ -1,15 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, Image, StyleSheet, Dimensions } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useAuth } from '../src/contexts/AuthContext';
 import { colors, spacing } from '../src/styles/theme';
 
-const { width, height } = Dimensions.get('window');
-
 export default function SplashScreen() {
   const router = useRouter();
-  const { isLoggedIn, isLoading } = useAuth();
+  const { isLoading } = useAuth();
   const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => {

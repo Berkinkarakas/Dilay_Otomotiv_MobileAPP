@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   TextInput,
@@ -25,20 +25,25 @@ export default function SearchBar({
 }: SearchBarProps) {
   const [searchQuery, setSearchQuery] = useState(value || '');
 
+  useEffect(() => {
+    if (value !== undefined) {
+      setSearchQuery(value);
+    }
+  }, [value]);
+
   const handleTextChange = (text: string) => {
     setSearchQuery(text);
     onChangeText?.(text);
   };
 
   const handleSearch = () => {
-    if (searchQuery.trim()) {
-      onSearch(searchQuery.trim());
-    }
+    onSearch(searchQuery.trim());
   };
 
   const handleClear = () => {
     setSearchQuery('');
     onChangeText?.('');
+    onSearch('');
   };
 
   return (

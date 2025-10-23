@@ -28,24 +28,18 @@ export default function HomePage() {
   const [refreshing, setRefreshing] = useState(false);
   const [popularProducts, setPopularProducts] = useState([]);
   const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(true);
 
   const loadData = async () => {
     try {
-      setLoading(true);
-      
       // Load popular products
       const productsData = await productService.getProducts({ popular: true, limit: 10 });
       setPopularProducts(productsData.products || []);
-      
+
       // Load categories (first 6)
       const categoriesData = await productService.getCategories({ limit: 6 });
       setCategories(categoriesData || []);
-      
     } catch (error) {
       console.error('Error loading home data:', error);
-    } finally {
-      setLoading(false);
     }
   };
 

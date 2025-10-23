@@ -17,7 +17,7 @@ import { useAuth } from '../../src/contexts/AuthContext';
 
 export default function CartPage() {
   const router = useRouter();
-  const { user, isLoggedIn } = useAuth();
+  const { isLoggedIn } = useAuth();
   const { items, totalPrice, itemCount, updateQuantity, removeFromCart, clearCart, isLoading } = useCart();
 
   const formatPrice = (price: number) => {
