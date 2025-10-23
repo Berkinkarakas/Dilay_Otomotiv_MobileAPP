@@ -32,6 +32,9 @@
     "scheme": "dilay-otomotiv",
     "plugins": [
       "expo-router"
-    ]
+    ],
+    "extra": {
+      "apiUrl": "https://api.dilayotomotiv.com"
+    }
   }
 }
